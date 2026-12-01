@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>{{ title }}</h1>
+      <p class="sub">Навчальний застосунок для практичних робіт з DevOps</p>
+    </div>
+    <div class="meta">
+      <span class="badge" id="version">v{{ version }}</span>
+      <span class="badge badge-{{ storage }}" id="storage">сховище: {{ storage }}</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Пошук</h2>
+      <input id="search" type="search" placeholder="Введіть слово або частину визначення…" autocomplete="off">
+      <p class="hint" id="count"></p>
+    </section>
+
+    <section class="card">
+      <h2>Додати або оновити слово</h2>
+      <form id="add-form">
+        <input id="word" name="word" placeholder="Слово (напр. kubernetes)" maxlength="64" required>
+        <textarea id="definition" name="definition" placeholder="Визначення" maxlength="500" rows="3" required></textarea>
+        <button type="submit">Зберегти</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    API: <code>/api/words</code> · <code>/health</code> · <code>/metrics</code>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

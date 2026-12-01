@@ -1,0 +1,19 @@
+# Перша версія пайплайна (крок 3 завдання): БЕЗ кешу і БЕЗ артефакту.
+# Саме з нею робиться запуск "ДО" для порівняння часу.
+# Щоб відтворити: скопіюйте цей файл у .github/workflows/ci.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest -v
